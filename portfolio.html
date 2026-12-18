@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio · Alex Porter</title>
+  <style>
+    :root { --columbia-blue:#75AADB; --columbia-navy:#002B7F; --ink:#1a1a1a; --muted:#5a6270; --bg:#f7f9fc; --card:#fff; --line:#e3e8f0; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; }
+    a { color:var(--columbia-navy); text-decoration:none; } a:hover { text-decoration:underline; }
+    .nav { position:sticky; top:0; z-index:10; display:flex; flex-wrap:wrap; gap:.75rem 1.25rem; align-items:center; justify-content:space-between;
+      padding:.85rem 1.5rem; background:rgba(255,255,255,.95); border-bottom:1px solid var(--line); backdrop-filter:blur(8px); }
+    .nav .brand { font-weight:700; color:var(--columbia-navy); letter-spacing:.02em; }
+    .nav-links { display:flex; flex-wrap:wrap; gap:.9rem 1.1rem; font-size:.95rem; } .nav-links a { color:var(--muted); }
+    .nav-links a.on, .nav-links a:hover { color:var(--columbia-navy); }
+    .wrap { max-width:1040px; margin:0 auto; padding:2rem 1.25rem 4rem; }
+    h1 { margin:0 0 .3rem; color:var(--columbia-navy); font-size:1.9rem; }
+    .lead { color:var(--muted); margin:0 0 1.75rem; max-width:44rem; }
+    .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:1.25rem; }
+    .proj { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:0 2px 8px rgba(16,24,40,.05);
+      display:flex; flex-direction:column; transition:transform .15s, box-shadow .15s; color:inherit; }
+    .proj:hover { transform:translateY(-3px); box-shadow:0 10px 24px rgba(0,43,127,.12); text-decoration:none; }
+    .proj img { width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top; border-bottom:1px solid var(--line); display:block; }
+    .body { padding:1.05rem 1.15rem 1.2rem; }
+    .proj h2 { margin:0 0 .15rem; font-size:1.1rem; color:var(--columbia-navy); }
+    .meta { color:var(--muted); font-size:.85rem; margin-bottom:.5rem; }
+    .proj p { margin:0 0 .7rem; font-size:.95rem; }
+    .chips { display:flex; flex-wrap:wrap; gap:.4rem; }
+    .chip { background:#eaf3fb; color:var(--columbia-navy); border-radius:999px; padding:.2rem .65rem; font-size:.78rem; }
+    .open { margin-top:.8rem; font-weight:600; font-size:.92rem; color:var(--columbia-navy); }
+    footer { margin-top:2rem; padding-top:1rem; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="index.html">Alex Porter</a>
+    <div class="nav-links">
+      <a href="index.html#education">Education</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="portfolio.html" class="on">Portfolio</a>
+      <a href="index.html#additional">Additional</a>
+      <a href="cv.pdf">CV (PDF)</a>
+      <a href="https://www.linkedin.com/in/alexporter97/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/alexanderporter81" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </nav>
+  <main class="wrap">
+    <h1>Portfolio</h1>
+    <p class="lead">Projects from my MBA at Columbia Business School, built with AI coding agents. Each one is a working page you can open and use.</p>
+    <div class="gallery">
+      <a class="proj" href="portfolio/job-hunt-tool.html">
+        <img src="portfolio/img/job-hunt-tool.jpg" alt="Job Hunt Tool screenshot" />
+        <div class="body">
+          <h2>Job Hunt Tool</h2>
+          <div class="meta">Generative AI for Business · Fall 2026</div>
+          <p>Compares wealth management job postings against my CV: fit scores, requirement-by-requirement gaps, tailored interview questions, and a cover letter generator that only uses facts it can trace back to the CV.</p>
+          <div class="chips"><span class="chip">Wealth management</span><span class="chip">AI agents</span><span class="chip">Fact-checking</span></div>
+          <div class="open">Open project →</div>
+        </div>
+      </a>
+      <a class="proj" href="portfolio/break-gpt.html">
+        <img src="portfolio/img/break-gpt.jpg" alt="Break GPT bias experiment dashboard screenshot" />
+        <div class="body">
+          <h2>"Break GPT": Bias in AI Advisor Selection</h2>
+          <div class="meta">Generative AI for Business · Fall 2026</div>
+          <p>1,080 API calls testing whether GPT picks a financial advisor based on fit or on name, school and location. When advisors were otherwise equal, the model chose Harvard grads about 70% of the time and Ohio State grads almost never.</p>
+          <div class="chips"><span class="chip">Experiment design</span><span class="chip">OpenAI API</span><span class="chip">AI bias</span></div>
+          <div class="open">Open project →</div>
+        </div>
+      </a>
+    </div>
+    <footer>Alex Porter · Columbia Business School MBA, May 2027 · <a href="index.html">Home</a></footer>
+  </main>
+</body>
+</html>

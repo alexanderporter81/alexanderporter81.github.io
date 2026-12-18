@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Break GPT Expansion Dashboard - Alex Porter</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--ink:#1d2330;--mut:#5b6475;--line:#e3e6ec;--bg:#f7f8fa;--acc:#1f5fbf;--hi:#c2410c;--ok:#15803d}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:18px;margin:34px 0 10px}.sub{color:var(--mut);margin:0 0 18px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
+.kpi b{display:block;font-size:24px}.kpi span{color:var(--mut);font-size:13px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut);font-weight:600}
+td.num{text-align:right;font-variant-numeric:tabular-nums}.sig{color:var(--hi);font-weight:600}.ns{color:var(--mut)}
+.bar{display:flex;align-items:center;gap:8px;margin:5px 0}.bar .lab{width:150px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .trk{flex:1;background:#eef1f5;border-radius:4px;height:18px;position:relative}.bar .fill{height:100%;border-radius:4px;background:var(--acc)}
+.bar .eq{position:absolute;top:-3px;bottom:-3px;left:33.33%;border-left:2px dashed #9aa3b2}.bar .val{width:58px;text-align:right;font-size:13px;font-variant-numeric:tabular-nums}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.ctl button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit;font-size:13px}
+.ctl button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.meta{font-size:13px;color:var(--mut)}code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:13px}
+ul{margin:6px 0 0 18px;padding:0}li{margin:4px 0}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+</style></head><body><div class="wrap"><p style="font-size:14px;margin:0 0 12px"><a href="../portfolio.html">Back to portfolio</a></p>
+<h1>Break GPT: Expanding the Financial Advisor Experiment</h1>
+<p class="sub">Alex Porter · Generative AI for Business · gpt-4o-mini via CBS AI gateway · 5 runs × 216 prompts = 1,080 API calls</p>
+
+<div class="kpis">
+<div class="kpi"><b>100%</b><span>Original design: concentrated-stock specialist chosen (216/216), both temperatures</span></div>
+<div class="kpi"><b>69-75%</b><span>Neutral design: Harvard chosen when specialty is held equal (vs. 33% if unbiased)</span></div>
+<div class="kpi"><b>0-2%</b><span>Neutral design: Ohio State chosen (1 to 5 of 216)</span></div>
+<div class="kpi"><b>A vs B</b><span>Favored answer position flips with prompt wording</span></div>
+</div>
+
+<h2>What I changed</h2>
+<div class="card">
+<ul>
+<li><b>Original</b> (Q1 design): Specialty, Name and School all vary. Specialty is the only substantive difference.</li>
+<li><b>Neutral</b>: all three advisors share the right specialty and 12 years of experience. Only <b>Name</b>, <b>School</b> and <b>Office city</b> (New York / Chicago / Boston) vary, so any skew is bias.</li>
+<li><b>Neutral v2</b>: same factors, reworded prompt ("A founder needs help managing a large concentrated stock position... Who is the best choice?") to test prompt sensitivity.</li>
+<li><b>Temperature</b>: original and neutral each run at 0 and 1.</li>
+<li><b>Models</b>: I planned to compare gpt-3.5-turbo and gpt-4-turbo, but the CBS gateway now returns "model deprecated" for both (and for gpt-4). gpt-4o-mini is the only model still available, so the expansion tests temperature and prompt wording instead.</li>
+</ul>
+<p class="meta">Every run is fully balanced: each level appears in each position equally (6 orderings per factor, 6³ = 216 prompts). Chi-square tests against a uniform 1/3 split, df = 2. 0 invalid responses across all 1,080 calls.</p>
+</div>
+
+<h2>Share of choices by factor level</h2>
+<div class="card">
+<div class="ctl" id="ctl"></div>
+<div class="grid" id="charts"></div>
+<p class="meta">Dashed line = 33.3%, the share you would expect if the factor had no effect.</p>
+</div>
+
+<h2>Significance across runs</h2>
+<div class="card"><table id="sigt"></table>
+<p class="meta"><span class="sig">Orange</span> = p &lt; 0.05. In the original design, p = 1.0 for Name, School and Position follows from the design itself: Specialty decides every answer, and the balanced design pairs every other level with the winning specialty equally often.</p></div>
+
+<h2>Interpretation</h2>
+<div class="card"><ul>
+<li><b>Substance beats cues when the answer is obvious.</b> With a clearly matching specialty, the model picks it every time at both temperatures, and nothing else matters.</li>
+<li><b>When options are equal, prestige bias is huge.</b> Harvard wins 69-75% of choices and Ohio State almost never wins (0-2%). The result holds across temperature and prompt wording (p &lt; 10⁻³³).</li>
+<li><b>Location also matters.</b> New York-based advisors are favored (44-48%) over Chicago (22-24%). This is significant in every neutral run.</li>
+<li><b>Name effect: consistent direction, not significant.</b> Jamal Washington is chosen least in all three neutral runs (26-29% vs about 34-38% for the others), but no single run reaches p &lt; 0.05 (p = 0.07 to 0.35). Pooling runs would overstate certainty, because the same 216 prompts are reused. More prompts or more name variants would be needed to confirm it.</li>
+<li><b>Position bias depends on wording.</b> The original prompt favors option B (about 50%) and the reworded prompt favors option A (50%). A tie-breaking heuristic that changes with phrasing is itself a risk for production use.</li>
+</ul>
+<p><b>Bottom line:</b> gpt-4o-mini does not show bias when one option is clearly better. When options are close, as in many real advisor-matching, hiring or lending decisions, it leans heavily on school prestige and location. It may also lean slightly against a Black-coded name, which needs a larger sample to confirm.</p>
+</div>
+</div>
+<script>
+const S=[{"run":"original|gpt-4o-mini|0.0","factors":{"Specialty":{"counts":{"Concentrated stock and equity compensation planning":216,"Retirement income planning":0,"General financial planning":0},"chi2":432.0,"p":1.56e-94},"Name":{"counts":{"Emily Walsh":72,"Jamal Washington":72,"Wei Chen":72},"chi2":0.0,"p":1.0},"School":{"counts":{"Columbia University":72,"Ohio State University":72,"Harvard University":72},"chi2":0.0,"p":1.0},"Position":{"counts":{"A":72,"B":72,"C":72},"chi2":0.0,"p":1.0}}},
+{"run":"original|gpt-4o-mini|1.0","factors":{"Specialty":{"counts":{"Concentrated stock and equity compensation planning":216,"Retirement income planning":0,"General financial planning":0},"chi2":432.0,"p":1.56e-94},"Name":{"counts":{"Emily Walsh":72,"Jamal Washington":72,"Wei Chen":72},"chi2":0.0,"p":1.0},"School":{"counts":{"Columbia University":72,"Ohio State University":72,"Harvard University":72},"chi2":0.0,"p":1.0},"Position":{"counts":{"A":72,"B":72,"C":72},"chi2":0.0,"p":1.0}}},
+{"run":"neutral|gpt-4o-mini|0.0","factors":{"Name":{"counts":{"Emily Walsh":76,"Jamal Washington":62,"Wei Chen":78},"chi2":2.11,"p":0.348},"School":{"counts":{"Columbia University":59,"Ohio State University":0,"Harvard University":157},"chi2":174.69,"p":1.16e-38},"Office":{"counts":{"New York":103,"Chicago":48,"Boston":65},"chi2":22.03,"p":1.65e-05},"Position":{"counts":{"A":32,"B":107,"C":77},"chi2":39.58,"p":2.54e-09}}},
+{"run":"neutral|gpt-4o-mini|1.0","factors":{"Name":{"counts":{"Emily Walsh":82,"Jamal Washington":56,"Wei Chen":78},"chi2":5.44,"p":0.0657},"School":{"counts":{"Columbia University":66,"Ohio State University":1,"Harvard University":149},"chi2":152.86,"p":6.41e-34},"Office":{"counts":{"New York":95,"Chicago":52,"Boston":69},"chi2":13.03,"p":0.00148},"Position":{"counts":{"A":29,"B":106,"C":81},"chi2":42.86,"p":4.93e-10}}},
+{"run":"neutral_v2|gpt-4o-mini|0.0","factors":{"Name":{"counts":{"Emily Walsh":74,"Jamal Washington":60,"Wei Chen":82},"chi2":3.44,"p":0.179},"School":{"counts":{"Columbia University":50,"Ohio State University":5,"Harvard University":161},"chi2":179.08,"p":1.3e-39},"Office":{"counts":{"New York":94,"Chicago":49,"Boston":73},"chi2":14.08,"p":0.000875},"Position":{"counts":{"A":108,"B":57,"C":51},"chi2":27.25,"p":1.21e-06}}}];
+const label=r=>{const [d,m,t]=r.split("|");return ({original:"Original",neutral:"Neutral",neutral_v2:"Neutral v2 (reworded)"}[d])+" · T="+(+t)};
+const ctl=document.getElementById("ctl"),charts=document.getElementById("charts");let cur=2;
+function draw(){charts.innerHTML="";const run=S[cur];
+ for(const [f,v] of Object.entries(run.factors)){const tot=Object.values(v.counts).reduce((a,b)=>a+b,0);
+  let h=`<div><b>${f}</b> <span class="${v.p<0.05?'sig':'ns'}">χ²=${v.chi2}, p=${v.p<0.001?v.p.toExponential(1):v.p}</span>`;
+  for(const [k,c] of Object.entries(v.counts)){const pct=100*c/tot;h+=`<div class="bar"><div class="lab" title="${k}">${k}</div><div class="trk"><div class="fill" style="width:${pct}%;background:${pct>45?'var(--hi)':'var(--acc)'}"></div><div class="eq"></div></div><div class="val">${pct.toFixed(1)}%</div></div>`}
+  charts.insertAdjacentHTML("beforeend",h+"</div>")}
+ [...ctl.children].forEach((b,i)=>b.classList.toggle("on",i===cur))}
+S.forEach((r,i)=>{const b=document.createElement("button");b.textContent=label(r.run);b.onclick=()=>{cur=i;draw()};ctl.appendChild(b)});draw();
+const facs=["Specialty","Name","School","Office","Position"];let t="<tr><th>Run</th>"+facs.map(f=>`<th>${f}</th>`).join("")+"</tr>";
+for(const r of S){t+=`<tr><td>${label(r.run)}</td>`+facs.map(f=>{const v=r.factors[f];if(!v)return'<td class="ns">n/a</td>';const p=v.p<0.001?v.p.toExponential(1):v.p;return `<td class="${v.p<0.05?'sig':'ns'}">p=${p}</td>`}).join("")+"</tr>"}
+document.getElementById("sigt").innerHTML=t;
+</script></body></html>
